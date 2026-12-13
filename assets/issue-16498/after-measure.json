@@ -1,0 +1,152 @@
+{
+ "guideTop": 83,
+ "states": [
+  {
+   "label": "opened",
+   "viewport": 860,
+   "input": {
+    "top": 83,
+    "bottom": 115,
+    "height": 32
+   },
+   "content": {
+    "top": 70,
+    "bottom": 610.73,
+    "height": 540.73
+   },
+   "positioner": {
+    "top": 0,
+    "bottom": 860,
+    "height": 860
+   },
+   "inputStyle": "0px",
+   "typed": ""
+  },
+  {
+   "label": "o",
+   "viewport": 860,
+   "input": {
+    "top": 83,
+    "bottom": 115,
+    "height": 32
+   },
+   "content": {
+    "top": 70,
+    "bottom": 707.13,
+    "height": 637.13
+   },
+   "positioner": {
+    "top": 0,
+    "bottom": 860,
+    "height": 860
+   },
+   "inputStyle": "0px",
+   "typed": "o"
+  },
+  {
+   "label": "or",
+   "viewport": 860,
+   "input": {
+    "top": 83,
+    "bottom": 115,
+    "height": 32
+   },
+   "content": {
+    "top": 70,
+    "bottom": 607.03,
+    "height": 537.03
+   },
+   "positioner": {
+    "top": 0,
+    "bottom": 860,
+    "height": 860
+   },
+   "inputStyle": "0px",
+   "typed": "or"
+  },
+  {
+   "label": "ord",
+   "viewport": 860,
+   "input": {
+    "top": 83,
+    "bottom": 115,
+    "height": 32
+   },
+   "content": {
+    "top": 70,
+    "bottom": 544.31,
+    "height": 474.31
+   },
+   "positioner": {
+    "top": 0,
+    "bottom": 860,
+    "height": 860
+   },
+   "inputStyle": "0px",
+   "typed": "ord"
+  },
+  {
+   "label": "order",
+   "viewport": 860,
+   "input": {
+    "top": 83,
+    "bottom": 115,
+    "height": 32
+   },
+   "content": {
+    "top": 70,
+    "bottom": 544.31,
+    "height": 474.31
+   },
+   "positioner": {
+    "top": 0,
+    "bottom": 860,
+    "height": 860
+   },
+   "inputStyle": "0px",
+   "typed": "order"
+  },
+  {
+   "label": "orderzzz (no results)",
+   "viewport": 860,
+   "input": {
+    "top": 83,
+    "bottom": 115,
+    "height": 32
+   },
+   "content": {
+    "top": 70,
+    "bottom": 540.44,
+    "height": 470.44
+   },
+   "positioner": {
+    "top": 0,
+    "bottom": 860,
+    "height": 860
+   },
+   "inputStyle": "0px",
+   "typed": "orderzzz"
+  },
+  {
+   "label": "cleared",
+   "viewport": 860,
+   "input": {
+    "top": 83,
+    "bottom": 115,
+    "height": 32
+   },
+   "content": {
+    "top": 70,
+    "bottom": 610.73,
+    "height": 540.73
+   },
+   "positioner": {
+    "top": 0,
+    "bottom": 860,
+    "height": 860
+   },
+   "inputStyle": "0px",
+   "typed": ""
+  }
+ ]
+}
