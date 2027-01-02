@@ -63,7 +63,7 @@ interface QueryEditorSqlExtensionsOptions {
   diagnostics: Pick<ReturnType<typeof useQueryEditorDiagnostics>, "sqlErrorDecorationRange" | "sqlSemanticDecorationRanges">;
   statementBoundaries: ReturnType<typeof useQueryEditorStatementBoundaries>;
   currentExecutableStatementRange: (view: EditorViewType) => SqlTextRange | null;
-  executeSqlStatementFromGutter: (view: EditorViewType, line: { from: number; to: number }, event: Event) => boolean;
+  executeSqlStatementFromGutter: (view: EditorViewType, line: { from: number; to: number; bottom?: number }, event: Event) => boolean;
   signatureHelpWindowChars: number;
   boundedAnalysisEnabled: () => boolean;
   /** False once the document is too large for the full Lezer grammar; a lighter stream tokenizer takes over. */

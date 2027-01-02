@@ -1542,8 +1542,14 @@ function currentExecutableStatementRange(currentView: EditorViewType): SqlTextRa
   return executableStatementRangeAtPosition(currentView, currentView.state.selection.main.head);
 }
 
-function executeSqlStatementFromGutter(currentView: EditorViewType, line: { from: number; to: number }, event: Event): boolean {
+function executeSqlStatementFromGutter(currentView: EditorViewType, line: { from: number; to: number; bottom?: number }, event: Event): boolean {
   if (!(event instanceof MouseEvent) || event.button !== 0) return false;
+  // Clicking the empty gutter below the last line still reaches this handler;
+  // CodeMirror clamps lineBlockAtHeight to the final line block, so without this
+  // guard the last statement would be dispatched (#18831). Compare against the
+  // hit-tested block's bottom rather than the content height, which can include
+  // the editor's minimum-height filler.
+  if (typeof line.bottom === "number" && event.clientY - currentView.documentTop > line.bottom) return false;
   const codeBlockExecution = executableCodeBlockRangeStartingAt(currentView, line.from);
   if (codeBlockExecution) {
     event.preventDefault();

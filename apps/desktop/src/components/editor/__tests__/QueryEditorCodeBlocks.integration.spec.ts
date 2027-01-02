@@ -248,6 +248,23 @@ describe("QueryEditor SQL code blocks", () => {
     expect(foldCount).toBe(1);
   });
 
+  it("ignores the gutter click below the last line instead of executing the last statement (#18831)", async () => {
+    const sql = ["select 1;", "select 2;", "select 3;"].join("\n");
+    const { host: hostEl, view, onExecute } = await mountCodeBlockEditor(sql);
+    await vi.waitFor(() => expect(hostEl.querySelector(".cm-run-statement-gutter")).not.toBeNull());
+
+    // CodeMirror clamps a click below the document to the last line block.
+    const lastBlock = view.lineBlockAt(view.state.doc.line(3).from);
+    const lineAtHeight = vi.spyOn(view, "lineBlockAtHeight").mockReturnValue(lastBlock);
+    try {
+      hostEl.querySelector<HTMLElement>(".cm-run-statement-gutter")!.dispatchEvent(new MouseEvent("mousedown", { bubbles: true, cancelable: true, button: 0, clientY: lastBlock.bottom + 80 }));
+    } finally {
+      lineAtHeight.mockRestore();
+    }
+
+    expect(onExecute).not.toHaveBeenCalled();
+  });
+
   it.each(["full", "grouped"] as const)("executes and removes an enclosing code block via the %s context menu", async (layout) => {
     const sql = ["-- region Init", "SET @x = 1;", "SET @y = 2;", "-- endregion", "SELECT @x + @y;"].join("\n");
     const { host: hostEl, view, onExecute } = await mountCodeBlockEditor(sql, { layout });
